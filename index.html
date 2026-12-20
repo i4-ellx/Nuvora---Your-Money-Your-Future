@@ -1,0 +1,4173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00C878">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#10251D">
+
+    <title>Nuvora — Your Money. Your Future.</title>
+
+    <!-- CSS will be added in Part 2 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+* {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+/* =====================================
+   NUVORA 1.0 — DESIGN SYSTEM
+===================================== */
+
+
+:root {
+    --bg: #000000;
+    --surface: #080B09;
+    --card: #0D120F;
+    --card-hover: #121A15;
+
+    --primary: #00C878;
+    --primary-dark: #009B5C;
+    --primary-light: #00F0A0;
+
+    --text: #FFFFFF;
+    --text-muted: #89958E;
+
+    --border: #1B2921;
+
+    --success: #00D68F;
+    --danger: #FF5B68;
+
+    --shadow: 0 8px 30px rgba(0, 200, 120, 0.08);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 520px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 0 18px 110px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    display: none;
+}
+
+.brand-name {
+    font-family: 'Caveat', cursive !important;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #00DFA0;
+    transform: rotate(-3deg);
+    display: inline-block;
+    line-height: 1;
+}
+
+.brand-name span {
+    color: var(--mint);
+}
+
+.header-profile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--mint);
+    font-weight: 700;
+}
+
+/* =====================================
+   PAGE STRUCTURE
+===================================== */
+
+.page {
+    display: none;
+    animation: pageEnter 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-heading {
+    margin: 15px 0 24px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.greeting {
+    color: var(--mint);
+    font-size: 13px;
+}
+
+/* =====================================
+   BALANCE CARD
+===================================== */
+
+.balance-card {
+    padding: 25px;
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg,
+        #16845C,
+        #20A875,
+        #116C4B
+    );
+    box-shadow: 0 15px 35px rgba(15, 145, 93, 0.18);
+    color: white;
+}
+
+.balance-card p {
+    color: rgba(255,255,255,0.8);
+}
+
+.balance-card h2 {
+    font-size: 32px;
+    margin: 8px 0 24px;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.balance-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 16px;
+}
+
+.balance-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.balance-details span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+}
+
+.balance-details strong {
+    font-size: 14px;
+}
+
+/* =====================================
+   QUICK ACTIONS
+===================================== */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.quick-actions button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 15px;
+    padding: 15px 10px;
+    font-weight: 600;
+}
+
+.quick-actions button span {
+    color: var(--mint);
+    margin-right: 5px;
+}
+
+/* =====================================
+   SECTIONS AND CARDS
+===================================== */
+
+.content-section {
+    margin-top: 27px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.section-heading span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.content-card,
+.chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 19px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+}
+
+.content-card p {
+    color: var(--muted);
+}
+
+.content-card h2,
+.content-card h3 {
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.text-button {
+    background: none;
+    border: none;
+    color: var(--mint);
+    font-weight: 600;
+}
+
+/* =====================================
+   CHARTS
+===================================== */
+
+.chart-card h3 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+#weekly-chart {
+    min-height: 110px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.chart-column {
+    flex: 1;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 7px;
+}
+
+.chart-bar {
+    width: 65%;
+    max-width: 27px;
+    min-height: 4px;
+    border-radius: 7px 7px 2px 2px;
+    background: linear-gradient(
+        to top, var(--green-dark), var(--mint)
+    );
+}
+
+.chart-day {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 13px;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+}
+
+.secondary-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: transparent;
+    color: var(--text);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =====================================
+   FORMS
+===================================== */
+
+form label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green);
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   NUVORA — PREMIUM FLOATING NAVIGATION
+===================================== */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 28px);
+    max-width: 520px;
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    padding: 9px 5px;
+
+    background: rgba(12, 18, 14, 0.94);
+
+    border: 1px solid rgba(0, 200, 120, 0.22);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.35),
+        0 0 20px rgba(0, 200, 120, 0.07);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    z-index: 1000;
+}
+
+/* Individual navigation buttons */
+
+.nav-item {
+    flex: 1;
+    min-width: 0;
+    height: 60px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    background: transparent;
+    border: none;
+    border-radius: 18px;
+
+    color: #89958E;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* SVG icons */
+
+.nav-icon {
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.25s ease;
+}
+
+.nav-icon svg {
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Navigation labels */
+
+.nav-item small {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+/* Active navigation */
+
+.nav-item.active {
+    background: linear-gradient(
+        145deg,
+        #087B50,
+        #00C878
+    );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 4px 15px rgba(0, 200, 120, 0.25);
+}
+
+.nav-item.active .nav-icon {
+    transform: translateY(-1px) scale(1.08);
+}
+
+/* Hover effect */
+
+.nav-item:not(.active):hover {
+    color: #00D68F;
+    background: rgba(0, 200, 120, 0.08);
+}
+
+/* Tap effect */
+
+.nav-item:active {
+    transform: scale(0.94);
+}
+
+/* Prevent content from hiding behind navigation */
+
+.app-container {
+    padding-bottom: 115px;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 380px) {
+
+    .bottom-nav {
+        width: calc(100% - 18px);
+        bottom: 12px;
+        min-height: 70px;
+    }
+
+    .nav-item small {
+        font-size: 8px;
+    }
+
+    .nav-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+}
+
+
+/* =====================================
+   SMALL SCREENS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .app-container {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .nav-item {
+        font-size: 9px;
+    }
+
+    .balance-card h2 {
+        font-size: 26px;
+    }
+
+}
+
+/* =====================================
+   TRANSACTION HISTORY
+===================================== */
+
+.filter-buttons {
+    display: flex;
+    gap: 9px;
+    margin: 20px 0;
+    overflow-x: auto;
+}
+
+.filter-btn {
+    padding: 9px 17px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.filter-btn.active {
+    background: var(--green-dark);
+    color: white;
+    border-color: var(--green);
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.transaction-info {
+    min-width: 0;
+}
+
+.transaction-info h3 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.transaction-info p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.transaction-amount {
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.income-text {
+    color: var(--mint);
+}
+
+.expense-text {
+    color: var(--danger);
+}
+
+/* =====================================
+   SAVINGS GOALS
+===================================== */
+
+#goal-list {
+    margin-top: 20px;
+}
+
+.goal-card {
+    padding: 19px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+}
+
+.goal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.goal-header h3 {
+    font-size: 16px;
+}
+
+.goal-progress-track {
+    height: 9px;
+    background: var(--background);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 9px;
+}
+
+.goal-progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        to right, var(--green-dark), var(--mint)
+    );
+    border-radius: 20px;
+}
+
+.goal-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.goal-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.goal-actions button {
+    flex: 1;
+    padding: 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* =====================================
+   NUVORA LEARN
+===================================== */
+
+.learn-featured {
+    padding: 23px;
+    border-radius: 22px;
+    background: linear-gradient(
+        140deg, #174F38, #147A54
+    );
+    margin-bottom: 26px;
+}
+
+.learn-featured span {
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.learn-featured h2 {
+    font-size: 23px;
+    line-height: 1.35;
+    margin: 13px 0;
+}
+
+.learn-featured p {
+    color: rgba(255,255,255,0.82);
+    font-size: 13px;
+}
+
+.learn-categories {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+}
+
+.learn-category {
+    flex-shrink: 0;
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.learn-category.active {
+    background: var(--green-dark);
+    color: white;
+    border-color: var(--green);
+}
+
+.learn-article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 17px;
+    margin-bottom: 13px;
+}
+
+.learn-article-category {
+    color: var(--mint);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.learn-article h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.learn-article p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.learn-read-btn {
+    margin-top: 13px;
+    background: none;
+    border: none;
+    color: var(--mint);
+    font-weight: 700;
+}
+
+#learn-article-detail {
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+#learn-article-detail h2 {
+    margin: 12px 0;
+}
+
+#learn-article-detail p {
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+.learn-back-btn {
+    border: none;
+    background: none;
+    color: var(--mint);
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   REPORTS
+===================================== */
+
+#report-comparison,
+#report-categories {
+    margin-top: 15px;
+}
+
+.report-bar {
+    margin: 16px 0;
+}
+
+.report-bar-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 12px;
+}
+
+.report-track {
+    height: 9px;
+    background: var(--background);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.report-fill {
+    height: 100%;
+    background: linear-gradient(
+        to right, var(--green-dark), var(--mint)
+    );
+    border-radius: 20px;
+}
+
+/* =====================================
+   SPENDING BREAKDOWN
+===================================== */
+
+.breakdown-item {
+    margin-top: 17px;
+}
+
+.breakdown-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 12px;
+}
+
+.breakdown-track {
+    height: 8px;
+    background: var(--background);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.breakdown-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 20px;
+}
+
+/* =====================================
+   PROFILE
+===================================== */
+
+.profile-card {
+    text-align: center;
+    padding: 27px 20px;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg, var(--green), var(--green-dark)
+    );
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+    overflow: hidden;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-card h2 {
+    font-size: 21px;
+}
+
+.profile-card p {
+    color: var(--muted);
+}
+
+/* =====================================
+   EMPTY STATES
+===================================== */
+
+.empty-state {
+    padding: 25px 15px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+
+/* NUVORA — SOLID BLACK THEME */
+
+body.light-theme {
+    --bg: #000000;
+    --surface: #080B09;
+    --card: #0D120F;
+    --card-hover: #121A15;
+
+    --primary: #00C878;
+    --primary-dark: #009B5C;
+    --primary-light: #00F0A0;
+
+    --text: #FFFFFF;
+    --text-muted: #89958E;
+
+    --border: #1B2921;
+
+    --success: #00D68F;
+    --danger: #FF5B68;
+}
+
+/* NUVORA BLACK & EMERALD OVERRIDE */
+
+html,
+body {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+}
+
+.app-container {
+    background: #000000 !important;
+}
+
+.content-card,
+.card,
+.profile-card {
+    background: #0D120F;
+    color: #FFFFFF;
+}
+
+button {
+    color: #FFFFFF;
+}
+  
+/* =====================================
+   NUVORA — MINT GRADIENT SECTIONS
+===================================== */
+
+/* Main section cards */
+.content-card,
+.profile-card,
+.learn-featured,
+.goal-card,
+.learn-article {
+    background: linear-gradient(
+        135deg,
+        #123D2D 0%,
+        #087B50 50%,
+        #00C878 100%
+    ) !important;
+
+    border: 1px solid rgba(139, 255, 200, 0.2);
+    color: #FFFFFF;
+}
+
+/* Table and list containers */
+table,
+.transaction-item,
+.breakdown-item {
+    background: linear-gradient(
+        110deg,
+        #102D22 0%,
+        #087B50 65%,
+        #13B978 100%
+    );
+    color: #FFFFFF;
+}
+
+/* Section headings */
+.section-heading h2,
+h2,
+h3 {
+    color: #FFFFFF;
+}
+
+/* Input fields */
+input,
+select,
+textarea {
+    background: #080B09;
+    color: #FFFFFF;
+    border: 1px solid #00C878;
+}
+
+/* Emerald buttons */
+.primary-btn,
+.learn-read-btn {
+    background: linear-gradient(
+        135deg,
+        #00F0A0,
+        #00A86B
+    );
+    color: #00150D;
+    border: none;
+}
+
+/* =====================================
+   NUVORA — ROUNDED UI DESIGN
+===================================== */
+
+/* Main cards and sections */
+.content-card,
+.profile-card,
+.learn-featured,
+.goal-card,
+.learn-article {
+    border-radius: 24px !important;
+    overflow: hidden;
+}
+
+/* Transaction and breakdown rows */
+.transaction-item,
+.breakdown-item {
+    border-radius: 18px !important;
+    overflow: hidden;
+    margin-bottom: 12px;
+    padding: 14px;
+}
+
+/* Tables */
+table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Buttons */
+button,
+.primary-btn,
+.learn-read-btn {
+    border-radius: 16px !important;
+}
+
+/* Input fields */
+input,
+select,
+textarea {
+    border-radius: 14px !important;
+}
+
+/* Form containers */
+form {
+    border-radius: 24px;
+}
+
+/* Main balance card */
+.balance-card {
+    border-radius: 28px !important;
+}
+
+/* Smooth appearance */
+.content-card,
+.transaction-item,
+.goal-card,
+.learn-article,
+button {
+    transition: all 0.25s ease;
+}
+
+
+/* =====================================
+   NUVORA — DARKER SILVER BACKGROUND
+===================================== */
+
+html {
+    min-height: 100%;
+    background: #292D2B !important;
+}
+
+body {
+    min-height: 100vh;
+
+    background: linear-gradient(
+        135deg,
+        #111413 0%,
+        #343A37 30%,
+        #858C88 65%,
+        #414844 85%,
+        #1D2220 100%
+    ) !important;
+
+    background-attachment: fixed !important;
+    color: #FFFFFF;
+}
+
+.app-container {
+    background: transparent !important;
+}
+
+.app-header {
+    background: transparent !important;
+}
+
+/* =================================
+   NUVORA — NEON BORDER DESIGN
+================================= */
+
+.card,
+.balance-card,
+.summary-card,
+.stat-card,
+.transaction-item,
+.goal-card,
+.learn-card,
+.report-card,
+.section-card {
+    background: #050806;
+    border: 1px solid rgba(0, 255, 170, 0.65);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 6px rgba(0, 255, 170, 0.12),
+        inset 0 0 8px rgba(0, 255, 170, 0.025);
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover,
+.summary-card:hover,
+.stat-card:hover,
+.transaction-item:hover,
+.goal-card:hover,
+.learn-card:hover,
+.report-card:hover,
+.section-card:hover {
+    border-color: #00FFAA;
+
+    box-shadow:
+        0 0 12px rgba(0, 255, 170, 0.25),
+        inset 0 0 10px rgba(0, 255, 170, 0.04);
+    }
+
+    
+</style>
+
+</head>
+
+<body>
+
+    <!-- =================================
+         NUVORA APPLICATION
+    ================================== -->
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+
+        <header class="app-header">
+
+            <div class="brand">
+                <div class="brand-icon">N</div>
+
+                <div class="brand-name">
+                    Nuvora<span>.</span>
+                </div>
+            </div>
+
+            <button class="header-profile" id="header-profile">
+                <span id="header-initial">N</span>
+            </button>
+
+        </header>
+
+
+        <!-- =================================
+             HOME PAGE
+        ================================== -->
+
+        <main id="home-page" class="page active">
+
+            <div class="page-heading">
+                <p class="greeting" id="dashboard-greeting">
+                    Welcome back,
+                </p>
+
+                <h1 id="dashboard-name">Nuvora User</h1>
+
+                <p>Your financial journey starts here.</p>
+            </div>
+
+
+            <!-- BALANCE CARD -->
+
+            <section class="balance-card">
+
+                <p>Total Balance</p>
+
+                <h2 id="balance">Rp 0</h2>
+
+                <div class="balance-details">
+
+                    <div>
+                        <span>Income</span>
+                        <strong id="income">Rp 0</strong>
+                    </div>
+
+                    <div>
+                        <span>Expenses</span>
+                        <strong id="expenses">Rp 0</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <section class="quick-actions">
+
+                <button id="add-transaction">
+                    <span>＋</span>
+                    Add Transaction
+                </button>
+
+                <button id="view-reports">
+                    <span>▥</span>
+                    Reports
+                </button>
+
+            </section>
+
+
+            <!-- WEEKLY ACTIVITY -->
+
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <h2>Weekly Activity</h2>
+                    <span>This week</span>
+                </div>
+
+                <div class="chart-card">
+
+                    <h3 id="weekly-total">Rp 0</h3>
+
+                    <div id="weekly-chart"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SPENDING BREAKDOWN -->
+
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <h2>Spending Breakdown</h2>
+                    <span>This month</span>
+                </div>
+
+                <div class="content-card">
+
+                    <h3 id="monthly-expenses">Rp 0</h3>
+
+                    <div id="expense-breakdown">
+                        <p>No expenses recorded yet.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT TRANSACTIONS -->
+
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <h2>Recent Transactions</h2>
+
+                    <button class="text-button"
+                        onclick="navigate('history')">
+                        See all →
+                    </button>
+
+                </div>
+
+                <div id="transactions">
+                    <p>No transactions yet.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+
+        
+<!-- =================================
+     TRANSACTION PAGE
+================================== -->
+
+<main id="transaction-page" class="page">
+
+    <div class="page-heading">
+        <h1>New Transaction</h1>
+        <p>Record your income or expenses.</p>
+    </div>
+
+    <form id="transaction-form" class="content-card">
+
+        <label for="transaction-title">Transaction Name</label>
+        <input id="transaction-title" type="text"
+            placeholder="Example: Lunch" required>
+
+        <label for="transaction-amount">Amount</label>
+        <input id="transaction-amount" type="number"
+            min="1" step="1" placeholder="Example: 25000" required>
+
+        <label for="transaction-currency">Currency</label>
+        <select id="transaction-currency" required>
+            <option value="IDR">IDR — Indonesian Rupiah</option>
+            <option value="USD">USD — US Dollar</option>
+            <option value="MYR">MYR — Malaysian Ringgit</option>
+            <option value="SGD">SGD — Singapore Dollar</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GBP">GBP — British Pound</option>
+            <option value="JPY">JPY — Japanese Yen</option>
+            <option value="KRW">KRW — South Korean Won</option>
+            <option value="CNY">CNY — Chinese Yuan</option>
+            <option value="AUD">AUD — Australian Dollar</option>
+            <option value="CAD">CAD — Canadian Dollar</option>
+            <option value="CHF">CHF — Swiss Franc</option>
+            <option value="THB">THB — Thai Baht</option>
+            <option value="PHP">PHP — Philippine Peso</option>
+            <option value="INR">INR — Indian Rupee</option>
+        </select>
+
+        <label for="transaction-type">Transaction Type</label>
+        <select id="transaction-type" required>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+        </select>
+
+        <label for="transaction-category">Category</label>
+        <select id="transaction-category" required>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Education">Education</option>
+            <option value="Salary">Salary</option>
+            <option value="Allowance">Allowance</option>
+            <option value="Business">Business</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" class="primary-btn">
+            Save Transaction
+        </button>
+
+        <button type="button" id="cancel-transaction"
+            class="secondary-btn">
+            Cancel
+        </button>
+
+    </form>
+
+</main>
+
+
+<!-- =================================
+     HISTORY PAGE
+================================== -->
+
+<main id="history-page" class="page">
+
+    <div class="page-heading">
+        <h1>Transaction History</h1>
+        <p>Keep track of where your money goes.</p>
+    </div>
+
+    <div class="summary-grid">
+
+        <div class="content-card">
+            <p>Total Income</p>
+            <h3 id="history-income">Rp 0</h3>
+        </div>
+
+        <div class="content-card">
+            <p>Total Expenses</p>
+            <h3 id="history-expenses">Rp 0</h3>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+        <p>Recorded Transactions</p>
+        <h2 id="transaction-count">0</h2>
+    </div>
+
+    <div class="filter-buttons">
+
+        <button class="filter-btn active" data-filter="all">
+            All
+        </button>
+
+        <button class="filter-btn" data-filter="income">
+            Income
+        </button>
+
+        <button class="filter-btn" data-filter="expense">
+            Expenses
+        </button>
+
+    </div>
+
+    <section id="all-transactions"></section>
+
+</main>
+
+
+<!-- =================================
+     SAVINGS PAGE
+================================== -->
+
+<main id="savings-page" class="page">
+
+    <div class="page-heading">
+        <h1>Savings Goals</h1>
+        <p>Make progress toward what matters.</p>
+    </div>
+
+    <div class="summary-grid">
+
+        <div class="content-card">
+            <p>Total Saved</p>
+            <h2 id="total-saved">Rp 0</h2>
+        </div>
+
+        <div class="content-card">
+            <p>Total Target</p>
+            <h2 id="total-target">Rp 0</h2>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+        <p>Active Goals</p>
+        <h2 id="goal-count">0</h2>
+    </div>
+
+    <button id="add-goal" class="primary-btn">
+        + Create Savings Goal
+    </button>
+
+    <form id="goal-form" class="content-card hidden">
+
+        <h2>Create a Goal</h2>
+
+        <label for="goal-name">Goal Name</label>
+        <input id="goal-name" type="text"
+            placeholder="Example: New Laptop" required>
+
+        <label for="goal-target">Target Amount</label>
+        <input id="goal-target" type="number"
+            min="1" placeholder="Example: 3000000" required>
+
+        <label for="goal-currency">Currency</label>
+        <select id="goal-currency" required>
+            <option value="IDR">IDR</option>
+            <option value="USD">USD</option>
+            <option value="MYR">MYR</option>
+            <option value="SGD">SGD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="JPY">JPY</option>
+            <option value="KRW">KRW</option>
+            <option value="CNY">CNY</option>
+            <option value="AUD">AUD</option>
+            <option value="CAD">CAD</option>
+            <option value="CHF">CHF</option>
+            <option value="THB">THB</option>
+            <option value="PHP">PHP</option>
+            <option value="INR">INR</option>
+        </select>
+
+        <button type="submit" class="primary-btn">
+            Save Goal
+        </button>
+
+        <button type="button" id="cancel-goal"
+            class="secondary-btn">
+            Cancel
+        </button>
+
+    </form>
+
+    <section id="goal-list"></section>
+
+</main>
+
+
+<!-- =================================
+     NUVORA LEARN
+================================== -->
+
+<main id="learn-page" class="page">
+
+    <div class="page-heading">
+        <h1>Nuvora Learn</h1>
+        <p>Learn better habits. Build a better future.</p>
+    </div>
+
+    <section class="learn-featured">
+
+        <span>DAILY MONEY TIP</span>
+
+        <h2>Give Every Rupiah a Purpose.</h2>
+
+        <p>
+            Before spending, decide how much should go
+            toward necessities, savings and personal enjoyment.
+        </p>
+
+    </section>
+
+    <div class="section-heading">
+        <h2>Explore Topics</h2>
+    </div>
+
+    <section class="learn-categories">
+
+        <button class="learn-category active"
+            data-category="all">
+            All Topics
+        </button>
+
+        <button class="learn-category"
+            data-category="tips">
+            Financial Tips
+        </button>
+
+        <button class="learn-category"
+            data-category="budgeting">
+            Budgeting
+        </button>
+
+        <button class="learn-category"
+            data-category="saving">
+            Saving
+        </button>
+
+        <button class="learn-category"
+            data-category="dictionary">
+            Dictionary
+        </button>
+
+    </section>
+
+    <div class="section-heading">
+        <h2>Learn Something New</h2>
+    </div>
+
+    <section id="learn-articles"></section>
+
+    <section id="learn-article-detail" class="hidden"></section>
+
+</main>
+
+
+<!-- =================================
+     REPORTS PAGE
+================================== -->
+
+<main id="reports-page" class="page">
+
+    <div class="page-heading">
+        <h1>Monthly Reports</h1>
+        <p>Understand your financial activity.</p>
+    </div>
+
+    <div class="content-card">
+
+        <label for="report-month">Select Month</label>
+
+        <input type="month" id="report-month">
+
+    </div>
+
+    <div class="summary-grid">
+
+        <div class="content-card">
+            <p>Income</p>
+            <h3 id="report-income">Rp 0</h3>
+        </div>
+
+        <div class="content-card">
+            <p>Expenses</p>
+            <h3 id="report-expenses">Rp 0</h3>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+
+        <p>Net Cash Flow</p>
+        <h2 id="report-net">Rp 0</h2>
+
+        <p id="report-count">0 transactions</p>
+
+    </div>
+
+    <section class="content-section">
+
+        <h2>Income vs Expenses</h2>
+
+        <div id="report-comparison"></div>
+
+    </section>
+
+    <section class="content-section">
+
+        <h2>Expense Categories</h2>
+
+        <div id="report-categories"></div>
+
+    </section>
+
+</main>
+
+
+<!-- =================================
+     PROFILE PAGE
+================================== -->
+
+<main id="profile-page" class="page">
+
+    <div class="page-heading">
+        <h1>Your Profile</h1>
+        <p>Manage your Nuvora experience.</p>
+    </div>
+
+    <section class="content-card profile-card">
+
+        <div id="profile-avatar" class="profile-avatar">
+            N
+        </div>
+
+        <h2 id="profile-name">Nuvora User</h2>
+
+        <p id="profile-bio">Your financial journey.</p>
+
+    </section>
+
+    <section class="content-card">
+
+        <h2>Preferences</h2>
+
+        <p>Preferred Currency</p>
+        <strong id="profile-currency">IDR</strong>
+
+        <p>Appearance</p>
+        <strong id="profile-theme">Dark</strong>
+
+    </section>
+
+    <button id="edit-profile-button" class="primary-btn">
+        Edit Profile
+    </button>
+
+
+    <!-- PROFILE EDITOR -->
+
+    <form id="profile-form" class="content-card hidden">
+
+        <h2>Edit Profile</h2>
+
+        <label for="edit-name">Display Name</label>
+        <input id="edit-name" type="text" required>
+
+        <label for="edit-bio">Bio</label>
+        <textarea id="edit-bio"></textarea>
+
+        <label for="edit-currency">Preferred Currency</label>
+
+        <select id="edit-currency">
+            <option value="IDR">IDR</option>
+            <option value="USD">USD</option>
+            <option value="MYR">MYR</option>
+            <option value="SGD">SGD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="JPY">JPY</option>
+            <option value="KRW">KRW</option>
+            <option value="CNY">CNY</option>
+            <option value="AUD">AUD</option>
+            <option value="CAD">CAD</option>
+            <option value="CHF">CHF</option>
+            <option value="THB">THB</option>
+            <option value="PHP">PHP</option>
+            <option value="INR">INR</option>
+        </select>
+
+        <label for="edit-theme">Theme</label>
+
+        <select id="edit-theme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+        </select>
+
+        <button type="submit" class="primary-btn">
+            Save Changes
+        </button>
+
+        <button type="button" id="cancel-profile"
+            class="secondary-btn">
+            Cancel
+        </button>
+
+    </form>
+
+</main>
+
+
+
+        <!-- BOTTOM NAVIGATION -->
+
+        
+<nav class="bottom-nav">
+
+    <button class="nav-item active" data-page="home">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 10.5L12 3l9 7.5"/>
+                <path d="M5 9v12h14V9"/>
+                <path d="M9 21v-7h6v7"/>
+            </svg>
+        </span>
+        <small>Home</small>
+    </button>
+
+    <button class="nav-item" data-page="history">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M12 7v5l3 2"/>
+            </svg>
+        </span>
+        <small>History</small>
+    </button>
+
+    <button class="nav-item" data-page="savings">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="6" width="18" height="14" rx="3"/>
+                <path d="M3 10h18"/>
+                <path d="M16 15h2"/>
+                <path d="M7 6V4h10v2"/>
+            </svg>
+        </span>
+        <small>Savings</small>
+    </button>
+
+    <button class="nav-item" data-page="learn">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/>
+                <path d="M4 5.5v16.5"/>
+                <path d="M8 7h8M8 11h8"/>
+            </svg>
+        </span>
+        <small>Learn</small>
+    </button>
+
+    <button class="nav-item" data-page="reports">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 3v18h18"/>
+                <path d="M8 16v-5"/>
+                <path d="M13 16V6"/>
+                <path d="M18 16V9"/>
+            </svg>
+        </span>
+        <small>Reports</small>
+    </button>
+
+    <button class="nav-item" data-page="profile">
+        <span class="nav-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+        </span>
+        <small>Profile</small>
+    </button>
+
+</nav>
+
+
+    </div>
+
+    <!-- CSS AND JAVASCRIPT WILL FOLLOW -->
+
+<script>
+
+/* =====================================
+   NUVORA 1.0
+   JAVASCRIPT CORE
+===================================== */
+
+
+/* =====================================
+   1. STORAGE SYSTEM
+===================================== */
+
+function loadData(key) {
+
+    try {
+
+        const data = localStorage.getItem(key);
+
+        return data ? JSON.parse(data) : [];
+
+    } catch (error) {
+
+        console.error("Storage loading error:", error);
+
+        return [];
+
+    }
+
+}
+
+
+let transactions = loadData("pocketledger_transactions");
+
+let goals = loadData("pocketledger_goals");
+
+
+/* =====================================
+   2. PROFILE SETTINGS
+===================================== */
+
+function loadProfileSettings() {
+
+    try {
+
+        const savedProfile = localStorage.getItem("pocketLedgerProfile");
+
+        if (savedProfile) {
+
+            const parsedProfile = JSON.parse(savedProfile);
+
+            if (parsedProfile && typeof parsedProfile === "object") {
+
+                profileSettings = {
+                    ...profileSettings,
+                    ...parsedProfile
+                };
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error("Profile loading error:", error);
+
+    }
+
+}
+
+
+let profileSettings = {
+
+    name: "Nuvora User",
+
+    bio: "",
+
+    currency: "IDR",
+
+    theme: "dark"
+
+};
+
+
+/* =====================================
+   3. APPLICATION STATE
+===================================== */
+
+let currentFilter = "all";
+
+let currentLearnCategory = "all";
+
+let currentPage = "home";
+
+
+/* =====================================
+   4. CURRENCY SYSTEM
+===================================== */
+
+const supportedCurrencies = {
+
+    IDR: "id-ID",
+    USD: "en-US",
+    MYR: "ms-MY",
+    SGD: "en-SG",
+    EUR: "de-DE",
+    GBP: "en-GB",
+    JPY: "ja-JP",
+    KRW: "ko-KR",
+    CNY: "zh-CN",
+    AUD: "en-AU",
+    CAD: "en-CA",
+    CHF: "de-CH",
+    THB: "th-TH",
+    PHP: "en-PH",
+    INR: "en-IN"
+
+};
+
+
+function formatMoney(amount, currency = "IDR") {
+
+    const locale = supportedCurrencies[currency] || "id-ID";
+
+    try {
+
+        return new Intl.NumberFormat(locale, {
+
+            style: "currency",
+
+            currency: currency,
+
+            maximumFractionDigits: 0
+
+        }).format(Number(amount) || 0);
+
+    } catch (error) {
+
+        return `${currency} ${Number(amount) || 0}`;
+
+    }
+
+}
+
+
+/* =====================================
+   5. SAVE FUNCTIONS
+===================================== */
+
+function saveTransactions() {
+
+    localStorage.setItem(
+
+        "pocketledger_transactions",
+
+        JSON.stringify(transactions)
+
+    );
+
+}
+
+
+function saveGoals() {
+
+    localStorage.setItem(
+
+        "pocketledger_goals",
+
+        JSON.stringify(goals)
+
+    );
+
+}
+
+
+function saveProfile() {
+
+    localStorage.setItem(
+
+        "pocketLedgerProfile",
+
+        JSON.stringify(profileSettings)
+
+    );
+
+}
+
+
+/* =====================================
+   6. GENERAL HELPERS
+===================================== */
+
+function getElement(id) {
+
+    return document.getElementById(id);
+
+}
+
+
+function getTransactionCurrency(transaction) {
+
+    return transaction.currency || "IDR";
+
+}
+
+
+function getCurrentCurrency() {
+
+    return profileSettings.currency || "IDR";
+
+}
+
+
+function getTransactionDate(transaction) {
+
+    const date = new Date(transaction.date);
+
+    if (Number.isNaN(date.getTime())) {
+
+        return "Unknown date";
+
+    }
+
+    return date.toLocaleDateString("id-ID", {
+
+        day: "numeric",
+
+        month: "short",
+
+        year: "numeric"
+
+    });
+
+}
+
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => {
+
+        const replacements = {
+
+            "&": "&amp;",
+
+            "<": "&lt;",
+
+            ">": "&gt;",
+
+            '"': "&quot;",
+
+            "'": "&#039;"
+
+        };
+
+        return replacements[character];
+
+    });
+
+}
+
+
+console.log("Nuvora Core System Loaded.");
+
+  
+/* =====================================
+   NUVORA 1.0
+   PART 2 — DASHBOARD & TRANSACTIONS
+===================================== */
+
+
+/* =====================================
+   1. TRANSACTION TOTALS
+===================================== */
+
+function getTotals() {
+
+    const currency = getCurrentCurrency();
+
+    const matchingTransactions = transactions.filter(
+        transaction =>
+            getTransactionCurrency(transaction) === currency
+    );
+
+    let income = 0;
+    let expenses = 0;
+
+    matchingTransactions.forEach(transaction => {
+
+        const amount = Number(transaction.amount) || 0;
+
+        if (transaction.type === "income") {
+            income += amount;
+        }
+
+        if (transaction.type === "expense") {
+            expenses += amount;
+        }
+
+    });
+
+    return {
+        income,
+        expenses,
+        balance: income - expenses
+    };
+
+}
+
+
+/* =====================================
+   2. ADD TRANSACTION
+===================================== */
+
+function addTransaction(event) {
+
+    event.preventDefault();
+
+    const title = getElement("transaction-title").value.trim();
+
+    const amount = Number(
+        getElement("transaction-amount").value
+    );
+
+    const currency = getElement("transaction-currency").value;
+
+    const type = getElement("transaction-type").value;
+
+    const category = getElement("transaction-category").value;
+
+    if (!title || !Number.isFinite(amount) || amount <= 0) {
+
+        alert("Please enter valid transaction details.");
+
+        return;
+
+    }
+
+    const newTransaction = {
+
+        id: Date.now(),
+
+        title,
+
+        amount,
+
+        currency,
+
+        type,
+
+        category,
+
+        date: new Date().toISOString()
+
+    };
+
+    transactions.unshift(newTransaction);
+
+    saveTransactions();
+
+    getElement("transaction-form").reset();
+
+    refreshApp();
+
+    navigate("home");
+
+    alert("Transaction saved successfully!");
+
+}
+
+
+/* =====================================
+   3. DASHBOARD UPDATE
+===================================== */
+
+function updateDashboard() {
+
+    const totals = getTotals();
+
+    const balance = getElement("balance");
+    const income = getElement("income");
+    const expenses = getElement("expenses");
+
+    if (balance) {
+        balance.textContent = formatMoney(
+            totals.balance,
+            getCurrentCurrency()
+        );
+    }
+
+    if (income) {
+        income.textContent = formatMoney(
+            totals.income,
+            getCurrentCurrency()
+        );
+    }
+
+    if (expenses) {
+        expenses.textContent = formatMoney(
+            totals.expenses,
+            getCurrentCurrency()
+        );
+    }
+
+    updateDashboardGreeting();
+
+    updateWeeklyChart();
+
+    updateExpenseBreakdown();
+
+    displayRecentTransactions();
+
+}
+
+
+function updateDashboardGreeting() {
+
+    const greeting = getElement("dashboard-greeting");
+    const name = getElement("dashboard-name");
+
+    const hour = new Date().getHours();
+
+    let message = "Good evening,";
+
+    if (hour < 12) {
+        message = "Good morning,";
+    } else if (hour < 18) {
+        message = "Good afternoon,";
+    }
+
+    if (greeting) greeting.textContent = message;
+
+    if (name) {
+        name.textContent = profileSettings.name || "Nuvora User";
+    }
+
+}
+
+
+/* =====================================
+   4. RECENT TRANSACTIONS
+===================================== */
+
+function displayRecentTransactions() {
+
+    const container = getElement("transactions");
+
+    if (!container) return;
+
+    const currency = getCurrentCurrency();
+
+    const recent = transactions
+        .filter(transaction =>
+            getTransactionCurrency(transaction) === currency
+        )
+        .slice(0, 5);
+
+    container.replaceChildren();
+
+    if (recent.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-state">
+                No transactions yet.
+                <br>
+                Add your first transaction!
+            </div>
+        `;
+
+        return;
+
+    }
+
+    recent.forEach(transaction => {
+
+        const item = document.createElement("div");
+
+        item.className = "transaction-item";
+
+        const info = document.createElement("div");
+
+        info.className = "transaction-info";
+
+        const title = document.createElement("h3");
+
+        title.textContent = transaction.title;
+
+        const details = document.createElement("p");
+
+        details.textContent =
+            `${transaction.category} • ${getTransactionDate(transaction)}`;
+
+        info.append(title, details);
+
+        const amount = document.createElement("div");
+
+        amount.className = "transaction-amount";
+
+        amount.classList.add(
+            transaction.type === "income"
+                ? "income-text"
+                : "expense-text"
+        );
+
+        const sign = transaction.type === "income" ? "+" : "−";
+
+        amount.textContent =
+            sign + formatMoney(
+                transaction.amount,
+                getTransactionCurrency(transaction)
+            );
+
+        item.append(info, amount);
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+/* =====================================
+   5. TRANSACTION HISTORY
+===================================== */
+
+function displayTransactions() {
+
+    const container = getElement("all-transactions");
+
+    if (!container) return;
+
+    const currency = getCurrentCurrency();
+
+    const filtered = transactions.filter(transaction => {
+
+        const sameCurrency =
+            getTransactionCurrency(transaction) === currency;
+
+        const sameType =
+            currentFilter === "all" ||
+            transaction.type === currentFilter;
+
+        return sameCurrency && sameType;
+
+    });
+
+    container.replaceChildren();
+
+    if (filtered.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-state">
+                No transactions found.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    filtered.forEach(transaction => {
+
+        const item = document.createElement("div");
+
+        item.className = "transaction-item";
+
+        const info = document.createElement("div");
+
+        info.className = "transaction-info";
+
+        const title = document.createElement("h3");
+
+        title.textContent = transaction.title;
+
+        const details = document.createElement("p");
+
+        details.textContent =
+            `${transaction.category} • ${getTransactionDate(transaction)}`;
+
+        info.append(title, details);
+
+        const amount = document.createElement("div");
+
+        amount.className = "transaction-amount";
+
+        amount.classList.add(
+            transaction.type === "income"
+                ? "income-text"
+                : "expense-text"
+        );
+
+        const sign = transaction.type === "income" ? "+" : "−";
+
+        amount.textContent =
+            sign + formatMoney(
+                transaction.amount,
+                getTransactionCurrency(transaction)
+            );
+
+        item.append(info, amount);
+
+        container.appendChild(item);
+
+    });
+
+    updateHistorySummary();
+
+}
+
+
+function updateHistorySummary() {
+
+    const currency = getCurrentCurrency();
+
+    const matching = transactions.filter(transaction =>
+        getTransactionCurrency(transaction) === currency
+    );
+
+    const income = matching
+        .filter(transaction => transaction.type === "income")
+        .reduce((sum, transaction) =>
+            sum + Number(transaction.amount), 0
+        );
+
+    const expenses = matching
+        .filter(transaction => transaction.type === "expense")
+        .reduce((sum, transaction) =>
+            sum + Number(transaction.amount), 0
+        );
+
+    const incomeElement = getElement("history-income");
+    const expensesElement = getElement("history-expenses");
+    const countElement = getElement("transaction-count");
+
+    if (incomeElement) {
+        incomeElement.textContent = formatMoney(income, currency);
+    }
+
+    if (expensesElement) {
+        expensesElement.textContent = formatMoney(expenses, currency);
+    }
+
+    if (countElement) {
+        countElement.textContent = matching.length;
+    }
+
+}
+
+
+/* =====================================
+   6. WEEKLY ACTIVITY
+===================================== */
+
+function updateWeeklyChart() {
+
+    const chart = getElement("weekly-chart");
+    const totalElement = getElement("weekly-total");
+
+    if (!chart || !totalElement) return;
+
+    const currency = getCurrentCurrency();
+
+    const today = new Date();
+
+    const days = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+        const date = new Date(today);
+
+        date.setDate(today.getDate() - i);
+
+        date.setHours(0, 0, 0, 0);
+
+        days.push({
+            date,
+            total: 0
+        });
+
+    }
+
+    transactions.forEach(transaction => {
+
+        if (getTransactionCurrency(transaction) !== currency) {
+            return;
+        }
+
+        const date = new Date(transaction.date);
+
+        if (Number.isNaN(date.getTime())) return;
+
+        date.setHours(0, 0, 0, 0);
+
+        const day = days.find(item =>
+            item.date.getTime() === date.getTime()
+        );
+
+        if (day) {
+            day.total += Number(transaction.amount) || 0;
+        }
+
+    });
+
+    const total = days.reduce(
+        (sum, day) => sum + day.total,
+        0
+    );
+
+    totalElement.textContent = formatMoney(total, currency);
+
+    const maximum = Math.max(
+        ...days.map(day => day.total),
+        1
+    );
+
+    chart.replaceChildren();
+
+    days.forEach(day => {
+
+        const column = document.createElement("div");
+
+        column.className = "chart-column";
+
+        const bar = document.createElement("div");
+
+        bar.className = "chart-bar";
+
+        bar.style.height =
+            `${Math.max((day.total / maximum) * 100, 4)}%`;
+
+        bar.title = formatMoney(day.total, currency);
+
+        const label = document.createElement("span");
+
+        label.className = "chart-day";
+
+        label.textContent = day.date.toLocaleDateString(
+            "en-US",
+            { weekday: "short" }
+        );
+
+        column.append(bar, label);
+
+        chart.appendChild(column);
+
+    });
+
+}
+
+
+/* =====================================
+   7. MONTHLY SPENDING BREAKDOWN
+===================================== */
+
+function updateExpenseBreakdown() {
+
+    const container = getElement("expense-breakdown");
+    const totalElement = getElement("monthly-expenses");
+
+    if (!container || !totalElement) return;
+
+    const currency = getCurrentCurrency();
+
+    const now = new Date();
+
+    const monthlyExpenses = transactions.filter(transaction => {
+
+        const date = new Date(transaction.date);
+
+        return (
+            transaction.type === "expense" &&
+            getTransactionCurrency(transaction) === currency &&
+            date.getMonth() === now.getMonth() &&
+            date.getFullYear() === now.getFullYear()
+        );
+
+    });
+
+    const total = monthlyExpenses.reduce(
+        (sum, transaction) =>
+            sum + Number(transaction.amount),
+        0
+    );
+
+    totalElement.textContent = formatMoney(total, currency);
+
+    container.replaceChildren();
+
+    if (monthlyExpenses.length === 0) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "empty-state";
+
+        empty.textContent = "No expenses recorded this month yet.";
+
+        container.appendChild(empty);
+
+        return;
+
+    }
+
+    const categories = {};
+
+    monthlyExpenses.forEach(transaction => {
+
+        const category = transaction.category || "Other";
+
+        categories[category] =
+            (categories[category] || 0) +
+            Number(transaction.amount);
+
+    });
+
+    Object.entries(categories)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([category, amount]) => {
+
+            const percentage = total > 0
+                ? (amount / total) * 100
+                : 0;
+
+            const item = document.createElement("div");
+
+            item.className = "breakdown-item";
+
+            const info = document.createElement("div");
+
+            info.className = "breakdown-info";
+
+            const label = document.createElement("span");
+
+            label.textContent = category;
+
+            const value = document.createElement("strong");
+
+            value.textContent = formatMoney(amount, currency);
+
+            info.append(label, value);
+
+            const track = document.createElement("div");
+
+            track.className = "breakdown-track";
+
+            const fill = document.createElement("div");
+
+            fill.className = "breakdown-fill";
+
+            fill.style.width = `${percentage}%`;
+
+            track.appendChild(fill);
+
+            item.append(info, track);
+
+            container.appendChild(item);
+
+        });
+
+}
+
+
+console.log("Nuvora Dashboard & Transactions Loaded.");
+
+  
+/* =====================================
+   NUVORA 1.0
+   PART 3 — SAVINGS SYSTEM
+===================================== */
+
+
+/* =====================================
+   1. ADD SAVINGS GOAL
+===================================== */
+
+function addGoal(event) {
+
+    event.preventDefault();
+
+    const name = getElement("goal-name").value.trim();
+
+    const target = Number(getElement("goal-target").value);
+
+    const currency = getElement("goal-currency").value;
+
+    if (!name || !Number.isFinite(target) || target <= 0) {
+
+        alert("Please enter valid goal details.");
+
+        return;
+
+    }
+
+    const newGoal = {
+
+        id: Date.now(),
+
+        name,
+
+        target,
+
+        saved: 0,
+
+        currency,
+
+        createdAt: new Date().toISOString()
+
+    };
+
+    goals.push(newGoal);
+
+    saveGoals();
+
+    getElement("goal-form").reset();
+
+    getElement("goal-form").classList.add("hidden");
+
+    refreshApp();
+
+    alert("Savings goal created successfully!");
+
+}
+
+
+/* =====================================
+   2. DISPLAY SAVINGS GOALS
+===================================== */
+
+function displayGoals() {
+
+    const container = getElement("goal-list");
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    const currency = getCurrentCurrency();
+
+    const matchingGoals = goals.filter(goal =>
+        (goal.currency || "IDR") === currency
+    );
+
+    if (matchingGoals.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-state";
+
+        empty.textContent =
+            "No savings goals yet. Create your first goal!";
+
+        container.appendChild(empty);
+
+        return;
+
+    }
+
+    matchingGoals.forEach(goal => {
+
+        const target = Number(goal.target) || 0;
+
+        const saved = Number(goal.saved) || 0;
+
+        const percentage = target > 0
+            ? Math.min((saved / target) * 100, 100)
+            : 0;
+
+        const card = document.createElement("div");
+
+        card.className = "goal-card";
+
+        const header = document.createElement("div");
+
+        header.className = "goal-header";
+
+        const title = document.createElement("h3");
+
+        title.textContent = goal.name;
+
+        const percent = document.createElement("strong");
+
+        percent.style.color = "var(--mint)";
+
+        percent.textContent = `${Math.round(percentage)}%`;
+
+        header.append(title, percent);
+
+        const progressTrack = document.createElement("div");
+
+        progressTrack.className = "goal-progress-track";
+
+        const progressFill = document.createElement("div");
+
+        progressFill.className = "goal-progress-fill";
+
+        progressFill.style.width = `${percentage}%`;
+
+        progressTrack.appendChild(progressFill);
+
+        const details = document.createElement("div");
+
+        details.className = "goal-details";
+
+        const savedText = document.createElement("span");
+
+        savedText.textContent =
+            `${formatMoney(saved, currency)} saved`;
+
+        const targetText = document.createElement("span");
+
+        targetText.textContent =
+            `Target: ${formatMoney(target, currency)}`;
+
+        details.append(savedText, targetText);
+
+        const actions = document.createElement("div");
+
+        actions.className = "goal-actions";
+
+        const contributeButton = document.createElement("button");
+
+        contributeButton.textContent = "＋ Add Savings";
+
+        contributeButton.addEventListener("click", () => {
+
+            contributeToGoal(goal.id);
+
+        });
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete Goal";
+
+        deleteButton.addEventListener("click", () => {
+
+            deleteGoal(goal.id);
+
+        });
+
+        actions.append(contributeButton, deleteButton);
+
+        card.append(header, progressTrack, details, actions);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================
+   3. ADD SAVINGS CONTRIBUTION
+===================================== */
+
+function contributeToGoal(goalId) {
+
+    const goal = goals.find(item => item.id === goalId);
+
+    if (!goal) return;
+
+    const amountText = prompt(
+        `How much would you like to add to "${goal.name}"?`
+    );
+
+    if (amountText === null) return;
+
+    const amount = Number(amountText);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        alert("Please enter a valid amount.");
+
+        return;
+
+    }
+
+    goal.saved = (Number(goal.saved) || 0) + amount;
+
+    saveGoals();
+
+    refreshApp();
+
+    alert("Savings contribution added!");
+
+}
+
+
+/* =====================================
+   4. DELETE SAVINGS GOAL
+===================================== */
+
+function deleteGoal(goalId) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this savings goal?"
+    );
+
+    if (!confirmed) return;
+
+    goals = goals.filter(goal => goal.id !== goalId);
+
+    saveGoals();
+
+    refreshApp();
+
+}
+
+
+/* =====================================
+   5. UPDATE SAVINGS SUMMARY
+===================================== */
+
+function updateSavings() {
+
+    const currency = getCurrentCurrency();
+
+    const matchingGoals = goals.filter(goal =>
+        (goal.currency || "IDR") === currency
+    );
+
+    const totalSaved = matchingGoals.reduce(
+        (sum, goal) => sum + (Number(goal.saved) || 0),
+        0
+    );
+
+    const totalTarget = matchingGoals.reduce(
+        (sum, goal) => sum + (Number(goal.target) || 0),
+        0
+    );
+
+    const savedElement = getElement("total-saved");
+
+    const targetElement = getElement("total-target");
+
+    const countElement = getElement("goal-count");
+
+    if (savedElement) {
+
+        savedElement.textContent =
+            formatMoney(totalSaved, currency);
+
+    }
+
+    if (targetElement) {
+
+        targetElement.textContent =
+            formatMoney(totalTarget, currency);
+
+    }
+
+    if (countElement) {
+
+        countElement.textContent = matchingGoals.length;
+
+    }
+
+    displayGoals();
+
+}
+
+
+/* =====================================
+   6. SAVINGS FORM CONTROLS
+===================================== */
+
+function connectSavingsButtons() {
+
+    const addButton = getElement("add-goal");
+
+    const cancelButton = getElement("cancel-goal");
+
+    const form = getElement("goal-form");
+
+    if (addButton && form) {
+
+        addButton.addEventListener("click", () => {
+
+            form.classList.remove("hidden");
+
+            getElement("goal-name").focus();
+
+        });
+
+    }
+
+    if (cancelButton && form) {
+
+        cancelButton.addEventListener("click", () => {
+
+            form.reset();
+
+            form.classList.add("hidden");
+
+        });
+
+    }
+
+    if (form) {
+
+        form.addEventListener("submit", addGoal);
+
+    }
+
+}
+
+
+console.log("Nuvora Savings System Loaded.");
+
+  
+/* =====================================
+   NUVORA 1.0
+   PART 4 — PROFILE SYSTEM
+===================================== */
+
+
+/* =====================================
+   1. APPLY THEME
+===================================== */
+
+function applyTheme() {
+
+    document.body.classList.toggle(
+        "light-theme",
+        profileSettings.theme === "light"
+    );
+
+}
+
+
+/* =====================================
+   2. DISPLAY PROFILE
+===================================== */
+
+function displayProfile() {
+
+    const name = profileSettings.name || "Nuvora User";
+
+    const bio = profileSettings.bio || "Your financial journey.";
+
+    const currency = profileSettings.currency || "IDR";
+
+    const theme = profileSettings.theme || "dark";
+
+    const nameElement = getElement("profile-name");
+    const bioElement = getElement("profile-bio");
+    const currencyElement = getElement("profile-currency");
+    const themeElement = getElement("profile-theme");
+    const avatar = getElement("profile-avatar");
+    const headerInitial = getElement("header-initial");
+
+    if (nameElement) nameElement.textContent = name;
+
+    if (bioElement) bioElement.textContent = bio;
+
+    if (currencyElement) currencyElement.textContent = currency;
+
+    if (themeElement) {
+        themeElement.textContent =
+            theme === "light" ? "Light" : "Dark";
+    }
+
+    if (headerInitial) {
+        headerInitial.textContent = name.charAt(0).toUpperCase();
+    }
+
+    if (avatar) {
+
+        avatar.replaceChildren();
+
+        const picture =
+            profileSettings.avatar ||
+            profileSettings.profilePicture ||
+            "";
+
+        if (picture) {
+
+            const image = document.createElement("img");
+
+            image.src = picture;
+
+            image.alt = "Profile picture";
+
+            avatar.appendChild(image);
+
+        } else {
+
+            avatar.textContent = name.charAt(0).toUpperCase();
+
+        }
+
+    }
+
+    const dashboardName = getElement("dashboard-name");
+
+    if (dashboardName) {
+        dashboardName.textContent = name;
+    }
+
+    applyTheme();
+}
+
+
+/* =====================================
+   3. OPEN PROFILE EDITOR
+===================================== */
+
+function openProfileEditor() {
+
+    const form = getElement("profile-form");
+
+    if (!form) return;
+
+    getElement("edit-name").value =
+        profileSettings.name || "";
+
+    getElement("edit-bio").value =
+        profileSettings.bio || "";
+
+    getElement("edit-currency").value =
+        profileSettings.currency || "IDR";
+
+    getElement("edit-theme").value =
+        profileSettings.theme || "dark";
+
+    form.classList.remove("hidden");
+
+    form.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =====================================
+   4. SAVE PROFILE CHANGES
+===================================== */
+
+function saveProfileSettings(event) {
+
+    event.preventDefault();
+
+    const name = getElement("edit-name").value.trim();
+
+    const bio = getElement("edit-bio").value.trim();
+
+    const currency = getElement("edit-currency").value;
+
+    const theme = getElement("edit-theme").value;
+
+    if (!name) {
+
+        alert("Please enter a display name.");
+
+        return;
+
+    }
+
+    profileSettings = {
+
+        ...profileSettings,
+
+        name,
+
+        bio,
+
+        currency,
+
+        theme
+
+    };
+
+    saveProfile();
+
+    displayProfile();
+
+    refreshApp();
+
+    getElement("profile-form").classList.add("hidden");
+
+    alert("Profile updated successfully!");
+
+}
+
+
+/* =====================================
+   5. CANCEL PROFILE EDITING
+===================================== */
+
+function cancelProfileEditing() {
+
+    const form = getElement("profile-form");
+
+    if (form) {
+
+        form.reset();
+
+        form.classList.add("hidden");
+
+    }
+
+}
+
+
+/* =====================================
+   6. PROFILE PICTURE UPLOAD
+===================================== */
+
+function connectProfilePicture() {
+
+    const avatar = getElement("profile-avatar");
+
+    if (!avatar) return;
+
+    // Create upload controls automatically.
+
+    const uploadButton = document.createElement("button");
+
+    uploadButton.type = "button";
+
+    uploadButton.className = "secondary-btn";
+
+    uploadButton.textContent = "Change Profile Picture";
+
+    uploadButton.style.marginTop = "12px";
+
+    const fileInput = document.createElement("input");
+
+    fileInput.type = "file";
+
+    fileInput.accept = "image/*";
+
+    fileInput.hidden = true;
+
+    avatar.insertAdjacentElement("afterend", uploadButton);
+
+    uploadButton.insertAdjacentElement("afterend", fileInput);
+
+    uploadButton.addEventListener("click", () => {
+
+        fileInput.click();
+
+    });
+
+    fileInput.addEventListener("change", () => {
+
+        const file = fileInput.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+
+            alert("Please select an image file.");
+
+            fileInput.value = "";
+
+            return;
+
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+
+            alert("Your image must be smaller than 2 MB.");
+
+            fileInput.value = "";
+
+            return;
+
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function () {
+
+            profileSettings.avatar = reader.result;
+
+            try {
+
+                saveProfile();
+
+                displayProfile();
+
+                alert("Profile picture updated!");
+
+            } catch (error) {
+
+                console.error("Picture storage error:", error);
+
+                alert(
+                    "Could not save the picture. " +
+                    "Try using a smaller image."
+                );
+
+            }
+
+        };
+
+        reader.onerror = function () {
+
+            alert("Could not read this image.");
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+/* =====================================
+   7. CONNECT PROFILE BUTTONS
+===================================== */
+
+function connectProfileButtons() {
+
+    const editButton = getElement("edit-profile-button");
+
+    const cancelButton = getElement("cancel-profile");
+
+    const profileForm = getElement("profile-form");
+
+    const headerButton = getElement("header-profile");
+
+    if (editButton) {
+
+        editButton.addEventListener(
+            "click",
+            openProfileEditor
+        );
+
+    }
+
+    if (cancelButton) {
+
+        cancelButton.addEventListener(
+            "click",
+            cancelProfileEditing
+        );
+
+    }
+
+    if (profileForm) {
+
+        profileForm.addEventListener(
+            "submit",
+            saveProfileSettings
+        );
+
+    }
+
+    if (headerButton) {
+
+        headerButton.addEventListener("click", () => {
+
+            navigate("profile");
+
+        });
+
+    }
+
+}
+
+
+console.log("Nuvora Profile System Loaded.");
+
+  
+/* =====================================
+   NUVORA — PART 5
+   MONTHLY REPORTS SYSTEM
+===================================== */
+
+function updateMonthlyReports() {
+
+    const monthInput = getElement("report-month");
+
+    if (!monthInput) return;
+
+    // Set the current month as default
+    if (!monthInput.value) {
+        const now = new Date();
+
+        monthInput.value =
+            `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    const selectedMonth = monthInput.value;
+    const currency = getCurrentCurrency();
+
+    // Get transactions for selected month and currency
+    const monthlyTransactions = transactions.filter(transaction => {
+
+        const transactionDate = String(transaction.date || "");
+
+        return (
+            getTransactionCurrency(transaction) === currency &&
+            transactionDate.startsWith(selectedMonth)
+        );
+    });
+
+    // Calculate totals
+    let income = 0;
+    let expenses = 0;
+
+    monthlyTransactions.forEach(transaction => {
+
+        const amount = Number(transaction.amount) || 0;
+
+        if (transaction.type === "income") {
+            income += amount;
+        } else if (transaction.type === "expense") {
+            expenses += amount;
+        }
+
+    });
+
+    const net = income - expenses;
+
+    // Update summary
+    getElement("report-income").textContent =
+        formatMoney(income, currency);
+
+    getElement("report-expenses").textContent =
+        formatMoney(expenses, currency);
+
+    getElement("report-net").textContent =
+        formatMoney(net, currency);
+
+    getElement("report-count").textContent =
+        monthlyTransactions.length;
+
+    // Income vs expense comparison
+    const comparison = getElement("report-comparison");
+
+    if (comparison) {
+
+        const highest = Math.max(income, expenses, 1);
+
+        const incomeWidth = (income / highest) * 100;
+        const expenseWidth = (expenses / highest) * 100;
+
+        comparison.innerHTML = `
+            <div class="report-bar">
+                <div class="report-info">
+                    <span>Income</span>
+                    <strong>${formatMoney(income, currency)}</strong>
+                </div>
+
+                <div class="report-track">
+                    <div class="report-fill"
+                         style="width: ${incomeWidth}%"></div>
+                </div>
+            </div>
+
+            <div class="report-bar">
+                <div class="report-info">
+                    <span>Expenses</span>
+                    <strong>${formatMoney(expenses, currency)}</strong>
+                </div>
+
+                <div class="report-track">
+                    <div class="report-fill"
+                         style="width: ${expenseWidth}%"></div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Expense category breakdown
+    const categories = {};
+
+    monthlyTransactions
+        .filter(transaction => transaction.type === "expense")
+        .forEach(transaction => {
+
+            const category = transaction.category || "Other";
+
+            categories[category] =
+                (categories[category] || 0) +
+                Number(transaction.amount || 0);
+
+        });
+
+    const categoryContainer = getElement("report-categories");
+
+    if (categoryContainer) {
+
+        const categoryEntries = Object.entries(categories)
+            .sort((a, b) => b[1] - a[1]);
+
+        if (categoryEntries.length === 0) {
+
+            categoryContainer.innerHTML = `
+                <div class="empty-state">
+                    No expense data for this month yet.
+                </div>
+            `;
+
+        } else {
+
+            categoryContainer.innerHTML = categoryEntries
+                .map(([category, amount]) => {
+
+                    const percentage = expenses > 0
+                        ? (amount / expenses) * 100
+                        : 0;
+
+                    return `
+                        <div class="breakdown-item">
+
+                            <div class="breakdown-info">
+                                <span>${escapeHTML(category)}</span>
+                                <strong>
+                                    ${formatMoney(amount, currency)}
+                                </strong>
+                            </div>
+
+                            <div class="breakdown-track">
+                                <div class="breakdown-fill"
+                                     style="width: ${percentage}%">
+                                </div>
+                            </div>
+
+                        </div>
+                    `;
+
+                }).join("");
+        }
+    }
+
+    console.log("Monthly reports updated.");
+}
+
+
+// Connect month selector
+function connectMonthlyReports() {
+
+    const monthInput = getElement("report-month");
+
+    if (!monthInput) return;
+
+    monthInput.addEventListener("change", () => {
+        updateMonthlyReports();
+    });
+
+    updateMonthlyReports();
+
+    console.log("Monthly reports connected.");
+}
+
+  
+/* =====================================
+   NUVORA — PART 6A
+   LEARNING CONTENT DATABASE
+===================================== */
+
+const learnArticles = [
+
+    {
+        id: 1,
+        title: "Build Your Emergency Fund",
+        category: "saving",
+        description: "Learn why keeping money for unexpected situations matters.",
+        readTime: "3 min read",
+        content: `
+            <h3>What is an emergency fund?</h3>
+            <p>An emergency fund is money you set aside for unexpected expenses, such as urgent repairs or other necessary costs.</p>
+
+            <h3>Why is it important?</h3>
+            <p>Unexpected expenses can happen at any time. Having savings available can help you handle them without immediately borrowing money.</p>
+
+            <h3>How can you start?</h3>
+            <p>Start with an amount you can comfortably save. You don't need to save everything at once. Consistency matters more than starting big.</p>
+
+            <h3>Remember</h3>
+            <p>Your emergency fund is for unexpected needs, not ordinary shopping or entertainment.</p>
+        `
+    },
+
+    {
+        id: 2,
+        title: "Understand Your Budget",
+        category: "budgeting",
+        description: "Discover how a simple budget can help organize your money.",
+        readTime: "4 min read",
+        content: `
+            <h3>What is a budget?</h3>
+            <p>A budget is a plan for how you will use your available money.</p>
+
+            <h3>Know your income</h3>
+            <p>Start by listing the money you receive, such as allowance, salary, or business income.</p>
+
+            <h3>Track your expenses</h3>
+            <p>Write down what you spend and organize it into categories. This helps you understand where your money goes.</p>
+
+            <h3>Make a realistic plan</h3>
+            <p>Prioritize essential needs, set aside savings when possible, and plan your optional spending.</p>
+        `
+    },
+
+    {
+        id: 3,
+        title: "Needs vs. Wants",
+        category: "tips",
+        description: "Learn to distinguish essential purchases from optional ones.",
+        readTime: "3 min read",
+        content: `
+            <h3>What are needs?</h3>
+            <p>Needs are things important for everyday life, such as food, basic clothing, education, and transportation.</p>
+
+            <h3>What are wants?</h3>
+            <p>Wants are things that can make life more enjoyable but are not essential, such as extra accessories or entertainment.</p>
+
+            <h3>How do you decide?</h3>
+            <p>Before buying something, ask yourself whether you truly need it or simply want it.</p>
+
+            <h3>Find your balance</h3>
+            <p>Enjoying your money is okay. The goal is to make thoughtful choices while taking care of important needs first.</p>
+        `
+    },
+
+    {
+        id: 4,
+        title: "The Power of Consistent Saving",
+        category: "saving",
+        description: "Small contributions can help you make progress toward a goal.",
+        readTime: "3 min read",
+        content: `
+            <h3>Start small</h3>
+            <p>You don't need a large amount of money to begin saving.</p>
+
+            <h3>Set a clear goal</h3>
+            <p>Choose something you want to save for and decide how much it costs.</p>
+
+            <h3>Build a routine</h3>
+            <p>Save a manageable amount regularly. A routine can make saving easier to maintain.</p>
+
+            <h3>Track your progress</h3>
+            <p>Seeing your progress can help you stay motivated and understand how close you are to your goal.</p>
+        `
+    },
+
+    {
+        id: 5,
+        title: "Understanding Income and Expenses",
+        category: "dictionary",
+        description: "Learn two important words used in personal finance.",
+        readTime: "2 min read",
+        content: `
+            <h3>Income</h3>
+            <p>Income is money you receive. Examples include salary, allowance, and business earnings.</p>
+
+            <h3>Expenses</h3>
+            <p>Expenses are money you spend on goods and services.</p>
+
+            <h3>Net cash flow</h3>
+            <p>Net cash flow is the difference between your income and expenses during a particular period.</p>
+
+            <h3>Simple example</h3>
+            <p>If you receive Rp100.000 and spend Rp40.000, your net cash flow is Rp60.000.</p>
+        `
+    },
+
+    {
+        id: 6,
+        title: "Avoid Impulse Spending",
+        category: "tips",
+        description: "Learn to pause and think before making unplanned purchases.",
+        readTime: "3 min read",
+        content: `
+            <h3>What is impulse spending?</h3>
+            <p>Impulse spending happens when you make an unplanned purchase without thinking carefully about it.</p>
+
+            <h3>Take a moment</h3>
+            <p>Before purchasing something optional, pause and consider whether it fits your budget.</p>
+
+            <h3>Compare your priorities</h3>
+            <p>Think about whether that money could be more useful for an important need or a savings goal.</p>
+
+            <h3>Make thoughtful decisions</h3>
+            <p>You can still enjoy buying things. Just make sure your spending matches your priorities.</p>
+        `
+    }
+
+];
+
+console.log("Nuvora Learn content loaded.");
+
+  
+/* =====================================
+   NUVORA — PART 6B
+   ARTICLE DISPLAY & FILTERS
+===================================== */
+
+// Display learning articles
+function displayLearnArticles() {
+
+    const container = getElement("learn-articles");
+
+    if (!container) return;
+
+    const filteredArticles = currentLearnCategory === "all"
+        ? learnArticles
+        : learnArticles.filter(article =>
+            article.category === currentLearnCategory
+        );
+
+    if (filteredArticles.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-state">
+                No articles available in this category.
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = filteredArticles.map(article => `
+
+        <article class="learn-article">
+
+            <div class="learn-article-info">
+
+                <span class="learn-category-label">
+                    ${escapeHTML(article.category)}
+                </span>
+
+                <h3>${escapeHTML(article.title)}</h3>
+
+                <p>${escapeHTML(article.description)}</p>
+
+                <small>${escapeHTML(article.readTime)}</small>
+
+            </div>
+
+            <button
+                class="learn-read-btn"
+                data-article-id="${article.id}">
+                Read article →
+            </button>
+
+        </article>
+
+    `).join("");
+
+    // Connect article buttons
+    container.querySelectorAll(".learn-read-btn")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const articleId = Number(button.dataset.articleId);
+
+                openLearnArticle(articleId);
+
+            });
+
+        });
+
+}
+
+
+// Open an article
+function openLearnArticle(articleId) {
+
+    const article = learnArticles.find(item =>
+        item.id === articleId
+    );
+
+    if (!article) return;
+
+    const detail = getElement("learn-article-detail");
+    const articles = getElement("learn-articles");
+
+    if (!detail || !articles) return;
+
+    detail.innerHTML = `
+
+        <button
+            class="learn-read-btn"
+            id="back-to-articles">
+            ← Back to articles
+        </button>
+
+        <div class="article-content">
+
+            <span class="learn-category-label">
+                ${escapeHTML(article.category)}
+            </span>
+
+            <h2>${escapeHTML(article.title)}</h2>
+
+            <p>${escapeHTML(article.description)}</p>
+
+            <small>${escapeHTML(article.readTime)}</small>
+
+            <div class="article-body">
+                ${article.content}
+            </div>
+
+        </div>
+
+    `;
+
+    articles.classList.add("hidden");
+    detail.classList.remove("hidden");
+
+    getElement("back-to-articles")
+        .addEventListener("click", closeLearnArticle);
+
+}
+
+
+// Return to article list
+function closeLearnArticle() {
+
+    const detail = getElement("learn-article-detail");
+    const articles = getElement("learn-articles");
+
+    if (!detail || !articles) return;
+
+    detail.classList.add("hidden");
+    articles.classList.remove("hidden");
+
+}
+
+
+// Connect category buttons
+function connectLearnPage() {
+
+    const categoryButtons = document.querySelectorAll(
+        ".learn-category[data-category]"
+    );
+
+    categoryButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            currentLearnCategory = button.dataset.category;
+
+            categoryButtons.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            closeLearnArticle();
+            displayLearnArticles();
+
+        });
+
+    });
+
+    displayLearnArticles();
+
+    console.log("Nuvora Learn connected.");
+
+}
+
+  
+/* =====================================
+   NUVORA — PART 7A
+   NAVIGATION SYSTEM
+===================================== */
+
+function navigate(page) {
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(section => {
+        section.classList.remove("active");
+    });
+
+    const targetPage = getElement(`${page}-page`);
+
+    if (!targetPage) {
+        console.warn("Page not found:", page);
+        return;
+    }
+
+    targetPage.classList.add("active");
+
+    // Update navigation buttons
+    document.querySelectorAll(".nav-item").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+
+    });
+
+    currentPage = page;
+
+    // Refresh page-specific content
+    if (page === "home") {
+        updateDashboard();
+    }
+
+    if (page === "history") {
+        displayTransactions();
+        updateHistorySummary();
+    }
+
+    if (page === "savings") {
+        displayGoals();
+        updateSavings();
+    }
+
+    if (page === "learn") {
+        closeLearnArticle();
+        displayLearnArticles();
+    }
+
+    if (page === "reports") {
+        updateMonthlyReports();
+    }
+
+    if (page === "profile") {
+        displayProfile();
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// Connect navigation buttons
+function connectNavigation() {
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            navigate(button.dataset.page);
+
+        });
+
+    });
+
+    console.log("Navigation connected.");
+
+}
+
+/* =====================================
+   NUVORA — PART 7B
+   TRANSACTION CONNECTIONS
+===================================== */
+
+function connectTransactionButtons() {
+
+    const form = getElement("transaction-form");
+    const cancelButton = getElement("cancel-transaction");
+    const addButton = getElement("add-transaction");
+    const reportsButton = getElement("view-reports");
+
+    if (form) {
+        form.addEventListener("submit", addTransaction);
+    }
+
+    if (cancelButton) {
+        cancelButton.addEventListener("click", () => {
+            navigate("home");
+        });
+    }
+
+    if (addButton) {
+        addButton.addEventListener("click", () => {
+            navigate("transaction");
+        });
+    }
+
+    if (reportsButton) {
+        reportsButton.addEventListener("click", () => {
+            navigate("reports");
+        });
+    }
+
+    console.log("Transaction buttons connected.");
+
+}
+
+/* =====================================
+   NUVORA — PART 7C
+   MAIN APPLICATION SYSTEM
+===================================== */
+
+// Refresh all application data
+function refreshApp() {
+
+    updateDashboard();
+
+    displayTransactions();
+
+    updateHistorySummary();
+
+    displayGoals();
+
+    updateSavings();
+
+    updateMonthlyReports();
+
+    displayProfile();
+
+    displayLearnArticles();
+
+    console.log("Nuvora refreshed.");
+
+}
+
+
+// Initialize the application
+function initializeApp() {
+
+    console.log("Starting Nuvora...");
+
+    try {
+
+        // Load saved profile settings
+        loadProfileSettings();
+
+        // Connect navigation
+        connectNavigation();
+
+        // Connect transactions
+        connectTransactionButtons();
+
+        // Connect savings
+        connectSavingsButtons();
+
+        // Connect profile
+        connectProfileButtons();
+
+        // Connect profile picture upload
+        connectProfilePicture();
+
+        // Connect monthly reports
+        connectMonthlyReports();
+
+        // Connect Nuvora Learn
+        connectLearnPage();
+
+        // Set transaction currency
+        const transactionCurrency =
+            getElement("transaction-currency");
+
+        if (transactionCurrency) {
+            transactionCurrency.value = getCurrentCurrency();
+        }
+
+        // Set savings currency
+        const goalCurrency = getElement("goal-currency");
+
+        if (goalCurrency) {
+            goalCurrency.value = getCurrentCurrency();
+        }
+
+        // Refresh application
+        refreshApp();
+
+        // Open dashboard
+        navigate("home");
+
+        console.log("Nuvora successfully initialized!");
+
+    } catch (error) {
+
+        console.error("Nuvora initialization error:", error);
+
+        alert(
+            "Something went wrong while starting Nuvora. Check the browser console for details."
+        );
+
+    }
+
+}
+
+
+// Start application after page loads
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeApp
+    );
+
+} else {
+
+    initializeApp();
+
+}
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registration => {
+                console.log("Nuvora PWA is ready!", registration.scope);
+            })
+            .catch(error => {
+                console.error("PWA registration failed:", error);
+            });
+    });
+  }
+</script>
+
+</body>
+</html>
