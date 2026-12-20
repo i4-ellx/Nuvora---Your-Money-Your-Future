@@ -1,0 +1,472 @@
+
+/* =========================
+   1. GLOBAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #081510;
+    color: #f3fff8;
+    padding: 22px 18px 110px;
+}
+
+/* =========================
+   2. HEADER
+========================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #39e6a0, #087c55);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    color: #062419;
+}
+
+.logo-area h1 {
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.logo-area p {
+    font-size: 11px;
+    color: #8da99a;
+    margin-top: 5px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #1b392b;
+    border: 1px solid #37634b;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+/* =========================
+   3. GREETING
+========================= */
+
+.greeting {
+    margin-bottom: 23px;
+}
+
+.greeting p {
+    color: #91a99b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.greeting h2 {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+/* =========================
+   4. BALANCE CARD
+========================= */
+
+.balance-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #176a49, #0c3b2b);
+    border: 1px solid #318a61;
+    border-radius: 23px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.balance-card::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(96, 255, 174, 0.09);
+    right: -65px;
+    top: -85px;
+}
+
+.balance-card::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+    right: 25px;
+    bottom: -90px;
+}
+
+.balance-label {
+    color: #c1e7d1;
+    font-size: 13px;
+}
+
+.balance-value {
+    font-size: 34px;
+    margin: 13px 0 22px;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+.balance-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #c4e7d4;
+    font-size: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.balance-bottom span:last-child {
+    background: rgba(255,255,255,0.13);
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+/* =========================
+   5. INCOME & EXPENSE
+========================= */
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-bottom: 28px;
+}
+
+.summary-card {
+    background: #14251d;
+    border: 1px solid #243c2e;
+    border-radius: 19px;
+    padding: 17px;
+}
+
+.summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.summary-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.income-icon {
+    background: #164d36;
+    color: #54e6a2;
+}
+
+.expense-icon {
+    background: #492b2b;
+    color: #ff8585;
+}
+
+.summary-card p {
+    font-size: 12px;
+    color: #9aafa1;
+    margin-bottom: 8px;
+}
+
+.summary-card h3 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.income {
+    color: #56e5a1;
+}
+
+.expense {
+    color: #ff8585;
+}
+
+/* =========================
+   6. SECTION HEADINGS
+========================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+}
+
+.section-heading span {
+    color: #58d99a;
+    font-size: 12px;
+}
+
+/* =========================
+   7. WEEKLY CHART
+========================= */
+
+.chart-card {
+    background: #14251d;
+    border: 1px solid #243c2e;
+    border-radius: 19px;
+    padding: 20px;
+    margin-bottom: 28px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.chart-header p {
+    font-size: 13px;
+    color: #a2b5a9;
+}
+
+.chart-header strong {
+    font-size: 16px;
+}
+
+.chart {
+    height: 105px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.chart-column {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 9px;
+}
+
+.bar {
+    width: 100%;
+    max-width: 25px;
+    background: #27533d;
+    border-radius: 7px 7px 3px 3px;
+    min-height: 5px;
+}
+
+.bar.active {
+    background: linear-gradient(to top, #159765, #56e5a1);
+}
+
+.chart-column small {
+    color: #82988b;
+    font-size: 10px;
+}
+
+/* =========================
+   8. TRANSACTIONS
+========================= */
+
+.transactions {
+    background: #14251d;
+    border: 1px solid #243c2e;
+    border-radius: 19px;
+    padding: 17px;
+    margin-bottom: 22px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 25px 5px;
+}
+
+.empty-icon {
+    font-size: 34px;
+    margin-bottom: 12px;
+    opacity: 0.8;
+}
+
+.empty-state p {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.empty-state small {
+    color: #83988a;
+    font-size: 12px;
+}
+
+.transaction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #263b2f;
+}
+
+.transaction:last-child {
+    border-bottom: none;
+}
+
+.transaction-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.transaction-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #203a2b;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.transaction-info {
+    min-width: 0;
+}
+
+.transaction-info strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.transaction-info small {
+    display: block;
+    color: #8da194;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.transaction-amount {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* =========================
+   9. ADD BUTTON
+========================= */
+
+.add-button {
+    width: 100%;
+    padding: 17px;
+    background: linear-gradient(100deg, #32d993, #149967);
+    border: none;
+    border-radius: 16px;
+    color: #05271a;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(31, 205, 131, 0.15);
+    transition: 0.2s;
+}
+
+.add-button:active {
+    transform: scale(0.97);
+}
+
+/* =========================
+   10. BOTTOM NAVIGATION
+========================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 13px 10px 20px;
+    background: rgba(12, 29, 20, 0.96);
+    border-top: 1px solid #243c2e;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+}
+
+.nav-item {
+    text-align: center;
+    color: #81988a;
+    font-size: 11px;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.nav-item.active {
+    color: #54e5a1;
+}
+
+/* =========================
+   11. FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    color: #71887a;
+    font-size: 11px;
+    margin-top: 28px;
+}
+
+/* =========================
+   12. MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 360px) {
+    body {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .balance-value {
+        font-size: 29px;
+    }
+
+    .summary-card {
+        padding: 13px;
+    }
+
+    .summary-card h3 {
+        font-size: 15px;
+    }
+}
